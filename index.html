@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Masterclass Guide</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts - SF Pro Inspired Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Marked.js for dynamic client-side Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js for Xcode-like syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <!-- FontAwesome for robust vector icons vector suite -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            apple: {
+              blue: '#0071E3',
+              darkBg: '#09090A',
+              darkCard: '#151518',
+              lightBg: '#F5F5F7',
+              border: '#E3E3E8',
+              darkBorder: '#232327',
+              textMuted: '#86868B',
+              textMutedDark: '#8E8E93'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    pre code {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.85rem !important;
+      line-height: 1.6 !important;
+    }
+
+    /* Custom scrollbars inspired by iOS/macOS */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.2);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(128, 128, 128, 0.4);
+    }
+
+    /* Slick Apple typographies styling overrides */
+    .markdown-body {
+      font-size: 16px;
+    }
+    .markdown-body h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+      color: inherit;
+    }
+    .markdown-body h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .markdown-body p {
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+      color: inherit;
+    }
+    .markdown-body strong {
+      font-weight: 600;
+    }
+    .markdown-body blockquote {
+      border-left: 4px solid #0071E3;
+      padding: 0.75rem 1.25rem;
+      color: rgba(113, 113, 122, 0.9);
+      background-color: rgba(128, 128, 128, 0.04);
+      border-radius: 0 12px 12px 0;
+      margin: 1.5rem 0;
+      font-style: italic;
+    }
+    .dark .markdown-body blockquote {
+      color: #A1A1AA;
+    }
+    .markdown-body table {
+      width: 100%;
+      margin: 1.75rem 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid rgba(128, 128, 128, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .markdown-body th, .markdown-body td {
+      padding: 0.85rem 1.15rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+    }
+    .markdown-body tr:last-child td {
+      border-bottom: none;
+    }
+    .markdown-body th {
+      background-color: rgba(128, 128, 128, 0.05);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .markdown-body ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 1.5rem;
+    }
+    .markdown-body li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.8;
+    }
+    .markdown-body li::before {
+      content: "•";
+      color: #0071E3;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 0.25rem;
+      top: -0.1rem;
+    }
+    .markdown-body code:not(pre code) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background-color: rgba(128, 128, 128, 0.1);
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .glassmorphism {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Spring-loaded hover animations */
+    .btn-spring {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .btn-spring:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .btn-spring:active {
+      transform: translateY(1px);
+    }
+
+    .mac-dots {
+      height: 12px;
+      width: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="bg-[#F5F5F7] dark:bg-apple-darkBg text-zinc-800 dark:text-zinc-200 transition-colors duration-300 min-h-screen flex flex-col selection:bg-apple-blue/20 selection:text-apple-blue">
+
+  <!-- Apple Progress bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-apple-blue z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Command Glass Header Navbar -->
+  <header class="sticky top-0 z-40 w-full border-b border-apple-border/60 dark:border-apple-darkBorder bg-white/70 dark:bg-apple-darkBg/60 glassmorphism transition-all duration-300">
+    <div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-toggle" class="p-2 md:hidden hover:bg-zinc-200/50 dark:hover:bg-zinc-800 rounded-xl transition" aria-label="Toggle Navigation Panel">
+          <i class="fa-solid fa-bars-staggered text-lg"></i>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="h-8 w-8 rounded-lg bg-apple-blue flex items-center justify-center text-white font-bold text-sm shadow-md shadow-apple-blue/10">C</div>
+          <span class="text-lg font-bold tracking-tight bg-gradient-to-r from-zinc-950 via-zinc-800 to-zinc-600 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">Claude Code Masterclass</span>
+        </div>
+        <span class="hidden sm:inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-[#E8E8ED] dark:bg-zinc-800 text-zinc-650 dark:text-zinc-350 rounded-full border border-apple-border dark:border-apple-darkBorder">CLI-v1.0</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Spotlight Search Trigger Button -->
+        <button id="search-trigger" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium bg-zinc-200/40 dark:bg-zinc-800/60 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-full border border-apple-border/50 dark:border-apple-darkBorder/40 transition btn-spring" title="Search Spotlight (Cmd+K)">
+          <i class="fa-solid fa-magnifying-glass text-zinc-400"></i>
+          <span class="hidden md:inline text-zinc-450 dark:text-zinc-500">Search Spotlight...</span>
+          <kbd class="hidden md:inline px-1.5 py-0.2 text-[9px] font-mono bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded shadow-sm text-zinc-400">⌘K</kbd>
+        </button>
+
+        <!-- Dark/Light Theme Switching -->
+        <button id="dark-mode-toggle" class="h-9 w-9 flex items-center justify-center hover:bg-zinc-200/40 dark:hover:bg-zinc-800/60 rounded-full transition btn-spring" aria-label="Toggle App Theme">
+          <i class="fa-solid fa-moon dark:hidden text-[17px] text-zinc-600"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-[17px] text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Body Layout -->
+  <div class="flex-1 w-full max-w-[1400px] mx-auto px-6 flex relative">
+
+    <!-- Navigation Sidebar Drawer -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-35 w-72 pt-20 border-r border-apple-border/60 dark:border-apple-darkBorder bg-[#F5F5F7]/95 dark:bg-apple-darkBg/95 px-6 transition-transform duration-350 transform -translate-x-full md:translate-x-0 md:sticky md:top-16 md:h-[calc(100vh-4rem)] md:z-10 flex flex-col justify-between pb-6 flex-shrink-0">
+      <div class="overflow-y-auto pr-2 py-4 flex-1">
+        <div class="mb-4 text-[10px] font-bold text-apple-textMuted dark:text-apple-textMutedDark uppercase tracking-widest px-3 flex items-center justify-between">
+          <span>Chapters</span>
+          <span class="text-[9px] font-semibold text-apple-blue lowercase tracking-normal">5 Sections</span>
+        </div>
+        <nav class="space-y-2" id="nav-list"></nav>
+      </div>
+
+      <!-- Quick Shortcuts Helper -->
+      <div class="border-t border-apple-border/60 dark:border-apple-darkBorder pt-4 mt-4 hidden md:block">
+        <p class="text-[10px] text-apple-textMuted dark:text-apple-textMutedDark font-bold uppercase tracking-wider mb-2.5">Quick Actions</p>
+        <div class="grid grid-cols-2 gap-2 text-[10px] text-zinc-500 font-medium font-sans">
+          <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border rounded shadow-sm text-zinc-400 font-mono">D</kbd> Theme</div>
+          <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border rounded shadow-sm text-zinc-400 font-mono">/</kbd> Search</div>
+          <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border rounded shadow-sm text-zinc-400 font-mono">←</kbd> Prev</div>
+          <div class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 bg-white dark:bg-zinc-800 border rounded shadow-sm text-zinc-400 font-mono">→</kbd> Next</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Side Panel Backdrop Overlay under Mobile drawers -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm hidden md:hidden transition-all duration-300"></div>
+
+    <!-- Main Content Reader Panel -->
+    <main class="flex-1 min-w-0 md:pl-10 py-8 flex flex-col justify-between">
+
+      <!-- Content Container -->
+      <article class="bg-white dark:bg-apple-darkCard rounded-2xl border border-apple-border/50 dark:border-apple-darkBorder p-6 md:p-10 shadow-sm relative overflow-hidden transition-colors duration-300">
+
+        <!-- Loading Animation Status -->
+        <div id="loading" class="flex flex-col items-center justify-center py-32 gap-4">
+          <i class="fa-solid fa-circle-notch fa-spin text-3xl text-apple-blue"></i>
+          <span class="text-xs text-apple-textMuted dark:text-apple-textMutedDark font-semibold uppercase tracking-wider">Syncing environment tree...</span>
+        </div>
+
+        <!-- Rendered Document Header -->
+        <div id="document-header" class="hidden mb-8 border-b border-apple-border/50 dark:border-apple-darkBorder pb-6">
+          <div class="flex items-center gap-2.5 text-xs text-apple-blue font-bold uppercase tracking-wider mb-3">
+            <span id="doc-chapter-num">Chapter 01</span>
+            <span class="w-1 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full"></span>
+            <span id="doc-read-time" class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> 5 min read</span>
+            <span id="progress-check" class="hidden text-emerald-500 font-bold uppercase flex items-center gap-1">
+              <span class="w-1 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full"></span>
+              <i class="fa-solid fa-circle-check"></i> Read Completed
+            </span>
+          </div>
+          <h1 id="doc-chapter-title" class="text-3xl md:text-[40px] font-extrabold tracking-tight text-zinc-950 dark:text-white leading-tight">Loading Source Tree...</h1>
+          <p id="doc-chapter-desc" class="text-zinc-500 dark:text-zinc-450 mt-2 text-sm italic font-medium"></p>
+        </div>
+
+        <!-- Rich Markdown Body Render Target -->
+        <div id="rendered-content" class="markdown-body hidden min-h-[400px]"></div>
+      </article>
+
+      <!-- Chapter Navigation Pagination -->
+      <footer id="document-footer" class="hidden mt-8 flex justify-between items-center pr-2">
+        <button id="prev-chapter-btn" class="flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 border border-apple-border/50 dark:border-apple-darkBorder transition btn-spring">
+          <i class="fa-solid fa-arrow-left-long"></i> Previous Section
+        </button>
+        <button id="next-chapter-btn" class="flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-apple-blue hover:bg-apple-blue/90 text-white transition btn-spring shadow-lg shadow-apple-blue/10">
+          Next Section <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Command Spotlight Modal Dialog -->
+  <div id="search-modal" class="fixed inset-0 z-50 bg-[#09090A]/60 backdrop-blur-md flex justify-center pt-[15vh] hidden px-4 transition-all duration-300">
+    <div class="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-apple-border/60 dark:border-apple-darkBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[55vh] transition-all transform scale-95 opacity-0 duration-300" id="search-box">
+      <!-- Search Input Container -->
+      <div class="flex items-center border-b border-apple-border/50 dark:border-apple-darkBorder px-6 py-4 gap-3 bg-zinc-50 dark:bg-zinc-900/50">
+        <i class="fa-solid fa-magnifying-glass text-zinc-400 text-lg"></i>
+        <input type="text" id="search-input" placeholder="Search keywords, configuration parameters, or commands..." class="flex-1 bg-transparent border-0 outline-none text-zinc-800 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-650 text-base" autocomplete="off">
+        <kbd class="px-2 py-0.5 text-[10px] text-zinc-450 dark:text-zinc-500 font-mono bg-zinc-200/60 dark:bg-zinc-800 border rounded shadow-sm">ESC</kbd>
+      </div>
+      <!-- Search Results List -->
+      <div class="flex-1 overflow-y-auto px-4 py-4 space-y-2 dark:bg-zinc-900" id="search-results-list">
+        <p class="text-zinc-400 dark:text-zinc-500 text-xs text-center py-12 flex flex-col gap-2"><i class="fa-regular fa-folder-open text-xl"></i> Start typing to perform real-time key searches across all chapters...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // System definitions for chapters
+    const CHAPTERS_INDEX = [
+      {
+        id: "01_introduction",
+        title: "The Claude Code Odyssey",
+        desc: "Paradigm Shift to Autonomous Terminal Engineering",
+        duration: "5 min",
+        path: "chapters/01_introduction.md",
+        fallback: `### 1. Introduction to the AI Coding Paradigm Shift
+Claude Code goes beyond typical text prediction. In contrast to the sandbox constraints of web interfaces, it shifts the AI from an external counselor to an *active team co-pilot* with direct access to local commands, version trees, code structures, and evaluation terminals.
+
+### 2. Deep Dive: Architectural Divergence Matrix
+Standard web-based interfaces or direct API wrappers can structure files but cannot verify if they launch without error. Claude Code is a persistent runtime shell execution agent:
+
+| Dimension | Claude Web Chat (Claude.ai) | Raw API Wrapper | Claude Code Terminal Agent |
+| :--- | :--- | :--- | :--- |
+| **Workspace Scope** | Manual clipboard pasting | Programmatic payloads | Native directory awareness |
+| **Execution Loop** | None (User execution required) | Manual scripting required | Self-correcting execution loop |
+| **Tool Integration** | Pre-built web tools only | Custom API implementation | Bash, WebFetch, WebSearch, Cron |
+
+### 3. Execution Loops & Safety Limits
+Claude Code operates with custom execution filters:
+- **Automatic Command Verification**: When terminal output logs syntactic problems or runner failures, the agent parses standard output / error streams and performs swift revisions natively.
+- **Safety Intercepts**: Prevent destructive or high-risk tasks (like \`git push --force\` onto primary branches) from running without active developer override.`
+      },
+      {
+        id: "02_core_features",
+        title: "Command & Control",
+        desc: "Core Interactive Shell Features & Tool Integration",
+        duration: "7 min",
+        path: "chapters/02_core_features.md",
+        fallback: `### 1. Interactive versus Non-Interactive Modes
+- **Interactive Mode** (\`claude\`): Provides auto-caching prompt strategies, rich command syntax highlighting, and an immersive CLI dialog screen.
+- **Non-Interactive Mode** (e.g. \`claude "run code tests"\`): Directly triggers terminal pipelines. Excellent for automated tasks and hooks integration.
+
+### 2. Slash Commands
+Skip standard conversational rounds to directly run system utility commands:
+- \`/config\`: Review local permissions, change display parameters, and set auto-approve lists.
+- \`/clear\`: Refresh the terminal scroll context window and release local memory cache to lower tokens billing profiles.
+- \`/compact\`: Pack the conversational history context recursively to optimize latency and prompt speed dynamics.
+
+### 3. Comprehensive Tool Suite Guide
+Claude Code utilizes a state-of-the-art native tool ecosystem:
+- **Bash Tool**: Executes code, installs libraries, launches build systems. It uses high-fidelity buffers to capture logs.
+- **File Management Tools**: Includes specialized \`Read\`, \`Write\`, \`Edit\` (uses target search-replace logic to do surgical file patching).
+- **Web Intelligence**: Uses \`WebSearch\` and \`WebFetch\` to scan external documents.
+- **Task Tracker**: Create, list and update goals interactively during complex multi-step plans.`
+      },
+      {
+        id: "03_advanced_workspace",
+        title: "System Memory & Workspace Patterns",
+        desc: "Leveraging CLAUDE.md, MEMORY.md and Git Worktrees",
+        duration: "6 min",
+        path: "chapters/03_advanced_workspace.md",
+        fallback: `### 1. Architectural Alignment: CLAUDE.md
+The fundamental rulebook of your repository is stored in \`CLAUDE.md\`. Placed in the project root directory, it informs key parameters:
+- **System Commands**: Lists exactly how to compile, test, lint, and run standard workflows.
+- **Strict Conventions**: Defines structural style guidelines, preventing the agent from inventing arbitrary approaches.
+
+### 2. Working Memory Tracker: MEMORY.md
+Unlike global config rules, \`MEMORY.md\` tracks live tasks. The agent maintains:
+- **State Logs**: Active files modified, current test failures, planned refactoring approaches.
+- **Critical Learnings**: Remembers legacy bugs and dependency constraints that could cause compilation failures.
+
+### 3. Isolation via Git Worktrees
+To switch features without stashing active branch work:
+1. Run \`EnterWorktree\`. This creates a workspace directory under \`.claude/worktrees/[branch-name]\`.
+2. Claude Code shifts its local working context there.
+3. Review changes in safety, merge them, and run \`ExitWorktree\` to return to your main directory.`
+      },
+      {
+        id: "04_security_settings",
+        title: "Security & Permission Design",
+        desc: "Global Configurations, Allowlists, and CLI Safety Gates",
+        duration: "5 min",
+        path: "chapters/04_security_settings.md",
+        fallback: `### 1. Settings Hierarchy Overview
+- **Global Settings** (\`~/.claude/settings.json\`): Houses identity credentials and telemetry profiles.
+- **Project Settings** (\`.claude/settings.json\`): Configures project-specific tool gates, workspace parameters, and terminal scripts.
+
+### 2. Permission and Automated Verification
+To prevent dangerous tool executions, Claude Code provides security gates:
+- **Confirmation Prompts**: The operator is asked to verify destructive tasks or unexpected file alterations.
+- **Allowlist Patterns**: Speeds up compilation routines by allowing safe target matching expressions to bypass verification prompts.
+
+\`\`\`json
+{
+  "permissions": {
+    "allowedCommands": [
+      "^npm run test$",
+      "^git status$"
+    ],
+    "autoApproveOnlyListed": true
+  }
+}
+\`\`\`
+
+### 3. Sandbox Command Executions
+Commands run inside isolated environment frameworks to prevent uncontrolled local system pollution.`
+      },
+      {
+        id: "05_expert_playbook",
+        title: "Mastery & Token Optimization",
+        desc: "RTK Guidelines, Fast Execution, and Prompt Engineering Pros",
+        duration: "8 min",
+        path: "chapters/05_expert_playbook.md",
+        fallback: `### 1. Rule of Token Keeping (RTK)
+Tokens are the gold currency of LLM models. Bloated prompts reduce velocity and raise token bills:
+- **Avoid Recursive Reads**: Never let the agent run broad commands like \`find .\` or \`ls -R\`. Use targets.
+- **Configure Exclusions**: Rigorously edit \`.claudeignore\` to omit build directories, compiled targets, and binary caches.
+
+### 2. High-Efficiency Caching Setup
+Prompt caching stores the initial context state. Maintain stability:
+- Group smaller tasks together.
+- Keep workspace files clean and stage files incrementally to prevent massive file drift, which invalidates the active cache window.
+
+### 3. Sandbox Security Auditing
+Keep secrets secure:
+- Never feed your \`.env\` configurations to conversational logs.
+- Use native environment vars (\`process.env\`) loaded directly by the shell to prevent leakage or accidental Git commits.`
+      }
+    ];
+
+    // Global State management
+    const SEC_STATE = {
+      chapters: CHAPTERS_INDEX,
+      currentChapterId: "01_introduction",
+      readProgress: {}, // records which sections are fully read
+      darkMode: false,
+      searchOpen: false
+    };
+
+    // DOM Target Caches
+    const DOM = {
+      navL: () => document.getElementById("nav-list"),
+      loading: () => document.getElementById("loading"),
+      docHeader: () => document.getElementById("document-header"),
+      docFoot: () => document.getElementById("document-footer"),
+      renderedC: () => document.getElementById("rendered-content"),
+      docHeadingTitle: () => document.getElementById("doc-chapter-title"),
+      docHeadingDesc: () => document.getElementById("doc-chapter-desc"),
+      docChapterNum: () => document.getElementById("doc-chapter-num"),
+      docReadTime: () => document.getElementById("doc-read-time"),
+      progressCheck: () => document.getElementById("progress-check"),
+      prevBtn: () => document.getElementById("prev-chapter-btn"),
+      nextBtn: () => document.getElementById("next-chapter-btn"),
+      darkToggle: () => document.getElementById("dark-mode-toggle"),
+      searchTrigger: () => document.getElementById("search-trigger"),
+      searchOverlay: () => document.getElementById("search-modal"),
+      searchBox: () => document.getElementById("search-box"),
+      searchInput: () => document.getElementById("search-input"),
+      searchResults: () => document.getElementById("search-results-list"),
+      sidebarToggle: () => document.getElementById("sidebar-toggle"),
+      sidebar: () => document.getElementById("sidebar"),
+      sidebarOverlay: () => document.getElementById("sidebar-overlay"),
+      progressBar: () => document.getElementById("progress-bar")
+    };
+
+    // Dark theme controller
+    function initDarkMode() {
+      const savedDark = localStorage.getItem("cl_darkMode") === "true";
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedDark || (localStorage.getItem("cl_darkMode") === null && prefersDark)) {
+        document.documentElement.classList.add("dark");
+        SEC_STATE.darkMode = true;
+      } else {
+        document.documentElement.classList.remove("dark");
+        SEC_STATE.darkMode = false;
+      }
+    }
+
+    function toggleDarkMode() {
+      SEC_STATE.darkMode = !SEC_STATE.darkMode;
+      if (SEC_STATE.darkMode) {
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("cl_darkMode", "true");
+      } else {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("cl_darkMode", "false");
+      }
+    }
+
+    // Load progress checks
+    function initProgress() {
+      try {
+        const progress = JSON.parse(localStorage.getItem("cl_progress") || "{}");
+        SEC_STATE.readProgress = progress;
+      } catch (e) {
+        SEC_STATE.readProgress = {};
+      }
+    }
+
+    function markChapterRead(chapterId) {
+      SEC_STATE.readProgress[chapterId] = true;
+      localStorage.setItem("cl_progress", JSON.stringify(SEC_STATE.readProgress));
+      renderNavigation();
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      if (SEC_STATE.readProgress[SEC_STATE.currentChapterId]) {
+        DOM.progressCheck().classList.remove("hidden");
+      } else {
+        DOM.progressCheck().classList.add("hidden");
+      }
+    }
+
+    // Scroll depth progress bar
+    function updateScrollProgress() {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight > 0) {
+        const scrolled = (window.scrollY / scrollHeight) * 100;
+        DOM.progressBar().style.width = scrolled + "%";
+
+        // Auto-complete reading progress if scrolled past 85%
+        if (scrolled > 85) {
+          markChapterRead(SEC_STATE.currentChapterId);
+        }
+      }
+    }
+
+    function getIndex() {
+      return SEC_STATE.chapters.findIndex(c => c.id === SEC_STATE.currentChapterId);
+    }
+
+    // Redraw lateral navigation options
+    function renderNavigation() {
+      const navListHTML = SEC_STATE.chapters.map((ch, idx) => {
+        const isActive = ch.id === SEC_STATE.currentChapterId;
+        const isRead = SEC_STATE.readProgress[ch.id];
+
+        let containerClasses = "w-full text-left flex flex-col px-4 py-3 rounded-xl transition-all duration-200 relative ";
+        if (isActive) {
+          containerClasses += "bg-white dark:bg-zinc-800 shadow-sm border border-apple-border dark:border-apple-darkBorder text-apple-blue font-semibold scale-102 ring-2 ring-apple-blue/15";
+        } else {
+          containerClasses += "hover:bg-zinc-200/50 dark:hover:bg-zinc-800/40 text-zinc-600 dark:text-zinc-400 border border-transparent";
+        }
+
+        const dotColor = isRead ? "text-emerald-500" : "text-zinc-300 dark:text-zinc-700";
+
+        return `
+          <button onclick="navigateToChapter('${ch.id}')" class="${containerClasses}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[10px] uppercase font-bold tracking-wider text-apple-textMuted dark:text-apple-textMutedDark">Chapter 0${idx + 1}</span>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle text-[6px] ${dotColor}"></i>
+                <span class="text-[9px] font-mono text-apple-textMuted dark:text-apple-textMutedDark"><i class="fa-regular fa-clock"></i> ${ch.duration}</span>
+              </div>
+            </div>
+            <span class="text-sm font-bold tracking-tight text-zinc-900 dark:text-white mt-1 select-none">${ch.title}</span>
+            <span class="text-[10px] text-zinc-400 dark:text-zinc-500 truncate block mt-0.5 font-medium">${ch.desc}</span>
+          </button>
+        `;
+      }).join("");
+      DOM.navL().innerHTML = navListHTML;
+    }
+
+    // Dynamic switching
+    function navigateToChapter(chapterId) {
+      SEC_STATE.currentChapterId = chapterId;
+      renderNavigation();
+      loadContent();
+
+      // Collapse drawers on small sizes
+      DOM.sidebar().classList.add("-translate-x-full");
+      DOM.sidebarOverlay().classList.add("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Dynamic Async fetching of Markdown documents
+    function loadContent() {
+      DOM.loading().classList.remove("hidden");
+      DOM.docHeader().classList.add("hidden");
+      DOM.renderedC().classList.add("hidden");
+      DOM.docFoot().classList.add("hidden");
+
+      const currentIdx = getIndex();
+      const activeCh = SEC_STATE.chapters[currentIdx];
+
+      if (!activeCh) return;
+
+      // Stage targets
+      DOM.docHeadingTitle().innerText = activeCh.title;
+      DOM.docHeadingDesc().innerText = activeCh.desc;
+      DOM.docChapterNum().innerText = `Chapter 0${currentIdx + 1}`;
+      DOM.docReadTime().innerHTML = `<i class="fa-regular fa-clock"></i> ${activeCh.duration} read`;
+      updateProgressUI();
+
+      // Dynamic fetching function with embedded fallbacks triggers
+      fetch(activeCh.path)
+        .then(res => {
+          if (!res.ok) throw new Error("Document network read aborted. Running dynamic local fallbacks.");
+          return res.text();
+        })
+        .then(markdown => {
+          compileAndHighlightMarkdown(markdown);
+        })
+        .catch(err => {
+          console.warn(err.message);
+          // Load fallback inline data in case user opens index.html offline via file://
+          compileAndHighlightMarkdown(activeCh.fallback);
+        });
+    }
+
+    function compileAndHighlightMarkdown(markdown) {
+      setTimeout(() => {
+        // Compile markdown via marked.js
+        DOM.renderedC().innerHTML = marked.parse(markdown);
+
+        // Code block decorations mimicking macOS Xcode style layouts
+        document.querySelectorAll("pre code").forEach((el) => {
+          hljs.highlightElement(el);
+
+          const preEl = el.parentElement;
+          preEl.className = "relative group rounded-xl overflow-hidden shadow-sm my-6 border border-apple-border dark:border-apple-darkBorder bg-zinc-950 flex flex-col";
+
+          // Mimics macOS window title bar
+          const macTitleBar = document.createElement("div");
+          macTitleBar.className = "flex items-center justify-between px-4 py-3 bg-[#111113] border-b border-zinc-800/40 select-none";
+
+          const titleLeft = document.createElement("div");
+          titleLeft.className = "flex items-center gap-1.5";
+          titleLeft.innerHTML = `
+            <span class="mac-dots bg-[#FF5F56] border border-[#E0443E]"></span>
+            <span class="mac-dots bg-[#FFBD2E] border border-[#DEA123]"></span>
+            <span class="mac-dots bg-[#27C93F] border border-[#1AAB29]"></span>
+          `;
+
+          const titleRight = document.createElement("div");
+          // Extract class names or provide generic code name tag
+          const detectedClass = Array.from(el.classList).find(c => c.startsWith("language-")) || "language-code";
+          const langLabel = detectedClass.replace("language-", "").toUpperCase();
+          titleRight.className = "text-[9px] font-bold tracking-widest text-zinc-550 font-mono";
+          titleRight.innerText = langLabel;
+
+          macTitleBar.appendChild(titleLeft);
+          macTitleBar.appendChild(titleRight);
+          preEl.insertBefore(macTitleBar, el);
+
+          // Add a clinical copy button overlay
+          const copyButton = document.createElement("button");
+          copyButton.className = "absolute right-3 top-12 px-2.5 py-1.5 text-xs text-zinc-400 bg-zinc-900/90 hover:bg-zinc-850 hover:text-white rounded border border-zinc-700/80 font-sans transition flex items-center gap-1 opacity-0 group-hover:opacity-100 focus:opacity-100 duration-200 shadow-xl backdrop-blur-sm z-10";
+          copyButton.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`;
+          copyButton.onclick = () => {
+            navigator.clipboard.writeText(el.innerText).then(() => {
+              copyButton.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copied`;
+              setTimeout(() => {
+                copyButton.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`;
+              }, 2005);
+            });
+          };
+          preEl.appendChild(copyButton);
+        });
+
+        // Set up paginate navigation controls
+        const currentIdx = getIndex();
+        if (currentIdx === 0) {
+          DOM.prevBtn().classList.add("opacity-40", "cursor-not-allowed");
+          DOM.prevBtn().disabled = true;
+        } else {
+          DOM.prevBtn().classList.remove("opacity-40", "cursor-not-allowed");
+          DOM.prevBtn().disabled = false;
+        }
+
+        if (currentIdx === SEC_STATE.chapters.length - 1) {
+          DOM.nextBtn().innerHTML = `<i class="fa-solid fa-check-double"></i> Complete Guide`;
+          DOM.nextBtn().onclick = () => {
+            markChapterRead(SEC_STATE.currentChapterId);
+            alert("Amazing effort! You have read and mastered all chapters of the Claude Code Interactive Manual.");
+          };
+        } else {
+          DOM.nextBtn().innerHTML = `Next Section <i class="fa-solid fa-arrow-right-long text-xs"></i>`;
+          DOM.nextBtn().onclick = () => {
+            markChapterRead(SEC_STATE.currentChapterId);
+            navigateToChapter(SEC_STATE.chapters[currentIdx + 1].id);
+          };
+        }
+
+        DOM.prevBtn().onclick = () => {
+          if (currentIdx > 0) {
+            navigateToChapter(SEC_STATE.chapters[currentIdx - 1].id);
+          }
+        };
+
+        // Render completed visibility transitions
+        DOM.loading().classList.add("hidden");
+        DOM.docHeader().classList.remove("hidden");
+        DOM.renderedC().classList.remove("hidden");
+        DOM.docFoot().classList.remove("hidden");
+      }, 300); // 300ms transition offset for visual slick animations
+    }
+
+    // Modal Controls: Search Spotlight Palette
+    function openSearch() {
+      SEC_STATE.searchOpen = true;
+      DOM.searchOverlay().classList.remove("hidden");
+      setTimeout(() => {
+        DOM.searchBox().classList.remove("scale-95", "opacity-0");
+        DOM.searchBox().classList.add("scale-100", "opacity-100");
+        DOM.searchInput().focus();
+      }, 55);
+    }
+
+    function closeSearch() {
+      SEC_STATE.searchOpen = false;
+      DOM.searchBox().classList.remove("scale-100", "opacity-100");
+      DOM.searchBox().classList.add("scale-95", "opacity-0");
+      setTimeout(() => {
+        DOM.searchOverlay().classList.add("hidden");
+        DOM.searchInput().value = "";
+        DOM.searchResults().innerHTML = `<p class="text-zinc-400 dark:text-zinc-550 text-xs text-center py-12 flex flex-col gap-2"><i class="fa-regular fa-folder-open text-xl"></i> Start typing to perform real-time key searches across all chapters...</p>`;
+      }, 210);
+    }
+
+    function performGlobalSearch(query) {
+      if (!query.trim()) {
+        DOM.searchResults().innerHTML = `<p class="text-zinc-400 dark:text-zinc-550 text-xs text-center py-12 flex flex-col gap-2"><i class="fa-regular fa-folder-open text-xl"></i> Start typing to perform real-time key searches across all chapters...</p>`;
+        return;
+      }
+
+      const qLc = query.toLowerCase();
+      const hits = [];
+
+      SEC_STATE.chapters.forEach((ch, idx) => {
+        // Examine titles structures
+        if (ch.title.toLowerCase().includes(qLc) || ch.desc.toLowerCase().includes(qLc)) {
+          hits.push({
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            chIdx: idx,
+            type: "chapter header",
+            snippet: ch.desc
+          });
+        }
+
+        // Sub-text deep scanner matching fallback content indices
+        const lines = ch.fallback.split("\n");
+        lines.forEach(line => {
+          if (line.toLowerCase().includes(qLc) && line.trim().length > 3) {
+            hits.push({
+              chapterId: ch.id,
+              chapterTitle: ch.title,
+              chIdx: idx,
+              type: "inline page scope",
+              snippet: line.replace(/[#\*`\[\]]/g, "").trim()
+            });
+          }
+        });
+      });
+
+      if (hits.length === 0) {
+        DOM.searchResults().innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-zinc-400 dark:text-zinc-555 gap-2.5">
+            <i class="fa-regular fa-lightbulb text-2xl"></i>
+            <span class="text-xs font-semibold">No results match your search sequence</span>
+          </div>
+        `;
+        return;
+      }
+
+      DOM.searchResults().innerHTML = hits.slice(0, 7).map(hit => `
+        <button onclick="navigateToChapter('${hit.chapterId}'); closeSearch();" class="w-full text-left px-5 py-4 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-xl transition border border-transparent hover:border-apple-border dark:hover:border-apple-darkBorder bg-zinc-50/50 dark:bg-zinc-850 flex flex-col gap-1.5 focus:outline-none focus:ring-2 focus:ring-apple-blue/50">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[9px] font-bold text-apple-blue uppercase tracking-wider">Chapter 0${hit.chIdx + 1}</span>
+            <span class="text-[8px] font-mono text-zinc-450 dark:text-zinc-400 bg-zinc-200/50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full px-2 py-0.5 select-none uppercase font-semibold">${hit.type}</span>
+          </div>
+          <span class="text-sm font-bold text-zinc-900 dark:text-white capitalize">${hit.chapterTitle}</span>
+          <span class="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1 italic">"...${hit.snippet}..."</span>
+        </button>
+      `).join("");
+    }
+
+    // Connect event listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      initDarkMode();
+      initProgress();
+      renderNavigation();
+      loadContent();
+
+      // Main window scrolls listeners
+      window.addEventListener("scroll", updateScrollProgress);
+
+      // Dark elements trigger
+      DOM.darkToggle().onclick = toggleDarkMode;
+
+      // Draw menu triggers mobile drawer panel
+      DOM.sidebarToggle().onclick = () => {
+        DOM.sidebar().classList.remove("-translate-x-full");
+        DOM.sidebarOverlay().classList.remove("hidden");
+      };
+
+      DOM.sidebarOverlay().onclick = () => {
+        DOM.sidebar().classList.add("-translate-x-full");
+        DOM.sidebarOverlay().classList.add("hidden");
+      };
+
+      // Search bindings triggers
+      DOM.searchTrigger().onclick = openSearch;
+
+      DOM.searchOverlay().onclick = (e) => {
+        if (e.target === DOM.searchOverlay()) closeSearch();
+      };
+
+      DOM.searchInput().oninput = (e) => performGlobalSearch(e.target.value);
+
+      // Keyboard hotkeys matching Apple guidelines
+      document.addEventListener("keydown", (e) => {
+        // Spotlight Search Hotkey: Cmd+K or Ctrl+K
+        if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+          e.preventDefault();
+          if (SEC_STATE.searchOpen) closeSearch();
+          else openSearch();
+        }
+
+        // Quick Hotkey '/' opens spotlight searches
+        if (e.key === "/" && !SEC_STATE.searchOpen && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          openSearch();
+        }
+
+        // Esc closes Spotlight modal overlay
+        if (e.key === "Escape" && SEC_STATE.searchOpen) {
+          closeSearch();
+        }
+
+        // Horizontal arrows paginates pages
+        if (!SEC_STATE.searchOpen && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          const currentIdx = getIndex();
+          if (e.key === "ArrowLeft" && currentIdx > 0) {
+            navigateToChapter(SEC_STATE.chapters[currentIdx - 1].id);
+          }
+          if (e.key === "ArrowRight" && currentIdx < SEC_STATE.chapters.length - 1) {
+            markChapterRead(SEC_STATE.currentChapterId);
+            navigateToChapter(SEC_STATE.chapters[currentIdx + 1].id);
+          }
+          // Pressing key 'd' or 'D' toggles Light/Dark themes
+          if (e.key === "d" || e.key === "D") {
+            toggleDarkMode();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
